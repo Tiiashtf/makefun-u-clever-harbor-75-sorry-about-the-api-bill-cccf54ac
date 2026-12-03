@@ -11,6 +11,14 @@ MESSAGE = (
     "Dashboard: $0 left. Code: works. Me: offline until next month."
 )
 
+# The gate: /output/entry.txt must be UTF-8 text of 1 to 140 characters,
+# not only white space, and the task caps the message at 20 words.
+# Refuse to write a message that would fail the gate instead of
+# submitting an invalid entry.
+assert 1 <= len(MESSAGE) <= 140, "message outside the 1-140 character gate"
+assert MESSAGE.strip(), "message must not be only white space"
+assert len(MESSAGE.split()) <= 20, "message over the 20-word cap"
+
 
 def main() -> int:
     out_dir = "/output"
